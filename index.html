@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuci Sepatu - Molys Clean</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .bg-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+        }
+
+        /* --- EFEK HOVER SERAGAM --- */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%; 
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.2);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(59, 130, 246, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card > * {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <header class="relative min-h-screen flex flex-col justify-center px-6 md:px-20 bg-hero text-white">
+        <div class="absolute top-10 left-6 md:left-20 flex items-center gap-2">
+            <div class="text-blue-400">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z"/></svg>
+            </div>
+        </div>
+        <div class="max-w-4xl mt-10">
+            <h1 class="text-5xl md:text-8xl font-extrabold leading-tight mb-6">Cuci Sepatu<br><span class="text-blue-500">Molys Clean</span></h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">Percayakan sepatu kesayangan Anda kepada ahlinya. Kami menggunakan teknik dan produk berkualitas tinggi untuk hasil yang sempurna.</p>
+            <div class="flex flex-wrap gap-4 mb-16">
+                <a href="#order" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-10 rounded-md transition duration-300">Pesan Sekarang</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-8 border-t border-white/20 pt-10">
+                <div><h3 class="text-3xl font-bold">500+</h3><p class="text-gray-400 text-sm">Pelanggan Puas</p></div>
+                <div><h3 class="text-3xl font-bold">24 Jam</h3><p class="text-gray-400 text-sm">Pengerjaan</p></div>
+                <div><h3 class="text-3xl font-bold">100%</h3><p class="text-gray-400 text-sm">Garansi</p></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">Paket Layanan</h2>
+            <p class="text-gray-500">Pilih paket yang sesuai dengan kebutuhan sepatu Anda</p>
+        </div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            
+            <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="w-10 h-10 bg-blue-500 rounded-md flex items-center justify-center mb-6 text-white font-bold">✨</div>
+                <h3 class="text-xl font-bold mb-2">Basic Clean</h3>
+                <p class="text-gray-400 text-sm mb-6">Pembersihan standar untuk sepatu casual</p>
+                <div class="mb-8"><span class="text-3xl font-black">Rp 25.000</span><span class="text-gray-400 text-sm">/pasang</span></div>
+                <ul class="space-y-4 mb-10 text-sm text-gray-600 flex-grow">
+                    <li><span class="text-green-500 mr-2">✓</span> Deep cleaning bagian luar</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Pembersihan sol sepatu</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Deodorizer</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Pengerjaan 24 jam</li>
+                </ul>
+                <button class="w-full bg-[#0a0a0f] text-white py-3 rounded-lg font-bold hover:bg-blue-600 transition-colors">Pilih Paket</button>
+            </div>
+
+            <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="w-10 h-10 bg-purple-500 rounded-md flex items-center justify-center mb-6 text-white font-bold">⭐</div>
+                <h3 class="text-xl font-bold mb-2">Premium Clean</h3>
+                <p class="text-gray-400 text-sm mb-6">Perawatan lengkap untuk sepatu premium</p>
+                <div class="mb-8"><span class="text-3xl font-black">Rp 50.000</span><span class="text-gray-400 text-sm">/pasang</span></div>
+                <ul class="space-y-4 mb-10 text-sm text-gray-600 flex-grow">
+                    <li><span class="text-green-500 mr-2">✓</span> Semua layanan Basic</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Pembersihan dalam & luar</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Treatment khusus material</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Leather conditioning</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Pengerjaan 24 jam</li>
+                </ul>
+                <button class="w-full bg-[#0a0a0f] text-white py-3 rounded-lg font-bold hover:bg-blue-600 transition-colors">Pilih Paket</button>
+            </div>
+
+            <div class="service-card bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="w-10 h-10 bg-orange-500 rounded-md flex items-center justify-center mb-6 text-white font-bold">⚡</div>
+                <h3 class="text-xl font-bold mb-2">Deep Clean Pro</h3>
+                <p class="text-gray-400 text-sm mb-6">Restorasi total untuk sepatu kesayangan</p>
+                <div class="mb-8"><span class="text-3xl font-black">Rp 75.000</span><span class="text-gray-400 text-sm">/pasang</span></div>
+                <ul class="space-y-4 mb-10 text-sm text-gray-600 flex-grow">
+                    <li><span class="text-green-500 mr-2">✓</span> Semua layanan Premium</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Unyellowing treatment</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Full repaint & recolor</li>
+                    <li><span class="text-green-500 mr-2">✓</span> Free pickup & delivery</li>
+                </ul>
+                <button class="w-full bg-[#0a0a0f] text-white py-3 rounded-lg font-bold hover:bg-blue-600 transition-colors">Pilih Paket</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-[#0a0e17] text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto text-center mb-20">
+            <h2 class="text-4xl font-extrabold mb-4">Cara Kerja</h2>
+            <p class="text-gray-400">Proses mudah dan cepat untuk sepatu bersih sempurna</p>
+        </div>
+        <div class="max-w-6xl mx-auto relative">
+            <div class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-blue-900/40"></div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mb-6 relative border-4 border-[#0a0e17]">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span class="absolute -top-1 -right-1 bg-white text-blue-600 w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Booking Online</h4>
+                    <p class="text-xs text-gray-400 px-4">Pilih paket dan jadwal yang sesuai melalui form kami</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mb-6 relative border-4 border-[#0a0e17]">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <span class="absolute -top-1 -right-1 bg-white text-blue-600 w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Drop Off/Pickup</h4>
+                    <p class="text-xs text-gray-400 px-4">Antar ke outlet atau gunakan layanan pickup gratis</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mb-6 relative border-4 border-[#0a0e17]">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                        <span class="absolute -top-1 -right-1 bg-white text-blue-600 w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Deep Cleaning</h4>
+                    <p class="text-xs text-gray-400 px-4">Tim ahli kami akan mencuci sepatu dengan produk premium</p>
+                </div>
+                <div class="flex flex-col items-center text-center">
+                    <div class="w-24 h-24 bg-blue-600 rounded-full flex items-center justify-center mb-6 relative border-4 border-[#0a0e17]">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span class="absolute -top-1 -right-1 bg-white text-blue-600 w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs">4</span>
+                    </div>
+                    <h4 class="font-bold mb-2">Siap Diambil</h4>
+                    <p class="text-xs text-gray-400 px-4">Sepatu bersih dan wangi siap menemani langkah Anda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">Hasil Kerja Kami</h2>
+            <p class="text-gray-500">Lihat transformasi sepatu yang sudah kami tangani</p>
+        </div>
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=400" alt="Hasil 1" class="rounded-2xl h-80 w-full object-cover shadow-md">
+            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?q=80&w=400" alt="Hasil 2" class="rounded-2xl h-80 w-full object-cover shadow-md">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=400" alt="Hasil 3" class="rounded-2xl h-80 w-full object-cover shadow-md">
+        </div>
+    </section>
+
+    <section id="order" class="py-24 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto text-center mb-12">
+            <h2 class="text-4xl font-extrabold mb-4">Pesan Sekarang</h2>
+            <p class="text-gray-500">Isi form di bawah untuk booking layanan cuci sepatu</p>
+        </div>
+        <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Nama Lengkap*</label>
+                        <input type="text" placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 outline-none focus:border-blue-500 transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">No. WhatsApp*</label>
+                        <input type="text" placeholder="08xxxxxxxx" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Pilih Paket*</label>
+                        <select class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 outline-none focus:border-blue-500 transition">
+                            <option>Premium Clean</option>
+                            <option>Basic Clean</option>
+                            <option>Deep Clean Pro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">Tanggal Drop Off*</label>
+                        <input type="date" class="w-full px-4 py-3 rounded-lg bg-gray-50 border border-gray-200 outline-none focus:border-blue-500 transition">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-200 transition">Kirim Pesanan</button>
+                <p class="text-center text-[10px] text-gray-400">Dengan melakukan pemesanan, Anda menyetujui syarat dan ketentuan kami</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-[#0a0e17] text-white pt-20 pb-10 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            <div class="col-span-1 md:col-span-1">
+                <h3 class="text-xl font-bold mb-6 italic">Cuci Sepatu Pro</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Layanan cuci sepatu profesional dengan kualitas terbaik sejak 2018.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Layanan</h4>
+                <ul class="text-gray-400 text-sm space-y-4">
+                    <li><a href="#" class="hover:text-blue-400 transition">Basic Clean</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition">Premium Clean</a></li>
+                    <li><a href="#" class="hover:text-blue-400 transition">Deep Clean Pro</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Kontak</h4>
+                <ul class="text-gray-400 text-sm space-y-4">
+                    <li>📞 +62 812 3456 7890</li>
+                    <li>📧 info@cucisepatu.com</li>
+                    <li>📍 Jl. Sepatu Bersih No. 123, Jakarta</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6">Ikuti Kami</h4>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition">IG</div>
+                    <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-blue-600 cursor-pointer transition">FB</div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10 pt-10 text-center text-xs text-gray-500">
+            © 2026 Cuci Sepatu Molys Clean. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Logika Tombol "Pilih Paket"
+        const paketSelect = document.querySelector('select');
+        const cards = document.querySelectorAll('.service-card');
+        cards.forEach((card) => {
+            const btn = card.querySelector('button');
+            btn.addEventListener('click', () => {
+                const namaPaket = card.querySelector('h3').innerText;
+                if (paketSelect) { paketSelect.value = namaPaket; }
+                document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
